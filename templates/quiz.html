@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block content %}
+<h2>Quiz</h2>
+<form method="post" action="/quiz">
+  {% for r in qs %}
+    <div>
+      <p><b>{{ loop.index }}. {{ r['q'] }}</b></p>
+      {% for opt in ['a','b','c','d'] %}
+        <label>
+          <input type="radio" name="q{{ r['id'] }}" value="{{ opt }}" required> {{ r[opt] }}
+        </label><br>
+      {% endfor %}
+    </div>
+    <hr>
+  {% endfor %}
+  <button type="submit">Submit</button>
+</form>
+{% endblock %}
